@@ -5,6 +5,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 ### Custom operations
 #### System operations
 #### Instance operations
+- Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service (CCR0307). It creates an `ehealth-patient-answersignificance` from the first Questionnaire of the ServiceRequest's ActivityDefinition, with the items' `linkId`, `type` and answerSignificance, `derivedFrom` set to the questionnaire with its technical version, and subject, episodeOfCare and carePlan from the ServiceRequest. In the same transaction the ServiceRequest gets the `ehealth-servicerequest-patientAnswerSignificance` reference to the new resource. The operation returns the created resource. It is rejected with HTTP 422 when the ServiceRequest already refers to a PatientAnswerSignificance or is locked for individualisation, and with HTTP 403 when the ServiceRequest is outside the user context. It requires the `ServiceRequest$create-patient-answersignificance` privilege. See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
 ### Code systems
 ### ValueSets
 ### ConceptMaps

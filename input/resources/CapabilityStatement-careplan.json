@@ -845,6 +845,10 @@
       "operation": [ {
         "name": "validate",
         "definition": "https://careplan.devtest.systematic-ehealth.com/fhir/OperationDefinition/Multi-it-validate"
+      }, {
+        "name": "create-patient-answersignificance",
+        "definition": "https://careplan.devtest.systematic-ehealth.com/fhir/OperationDefinition/ServiceRequest-i-create-patient-answersignificance",
+        "documentation": "### Input\n- The ServiceRequest the operation is called on. The ServiceRequest must refer to an ActivityDefinition with a Questionnaire.\n\n### Output\nThe created ehealth-patient-answersignificance. It contains the items of the Questionnaire with linkId, type and answerSignificance, and derivedFrom refers to the version of the Questionnaire that was copied. subject and episodeOfCare are copied from the ServiceRequest, and carePlan refers to the CarePlan that has the ServiceRequest as activity. The ServiceRequest is updated with a reference to the created resource in the same transaction.\n\n### Validation\n- The ServiceRequest must not already refer to an ehealth-patient-answersignificance.\n- The ServiceRequest must not be locked for individualisation (ehealth-individualisation-locked = true). No role or privilege overrides the lock."
       } ]
     } ],
     "interaction": [ {
