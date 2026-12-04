@@ -1,0 +1,18 @@
+{
+  "resourceType": "OperationDefinition",
+  "id": "ServiceRequest-i-create-patient-answersignificance",
+  "url": "http://ehealth.sundhed.dk/fhir/OperationDefinition/ServiceRequest-i-create-patient-answersignificance",
+  "name": "create-patient-answersignificance",
+  "title": "Create individualised triage indicators for the ServiceRequest",
+  "status": "active",
+  "kind": "operation",
+  "description": "### Input\n- The ServiceRequest the operation is called on. The ServiceRequest must refer to an ActivityDefinition with a Questionnaire.\n\n### Output\nThe created ehealth-patient-answersignificance. It contains the items of the Questionnaire with linkId, type and answerSignificance, and derivedFrom refers to the version of the Questionnaire that was copied. subject and episodeOfCare are copied from the ServiceRequest, and carePlan refers to the CarePlan that has the ServiceRequest as activity. The ServiceRequest is updated with a reference to the created resource in the same transaction.\n\n### Validation\n- The ServiceRequest must not already refer to an ehealth-patient-answersignificance.\n- The ServiceRequest must not be locked for individualisation (ehealth-individualisation-locked = true). No role or privilege overrides the lock.\n",
+  "affectsState": true,
+  "code": "create-patient-answersignificance",
+  "resource": [
+    "ServiceRequest"
+  ],
+  "system": false,
+  "type": false,
+  "instance": true
+}
