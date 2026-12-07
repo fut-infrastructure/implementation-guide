@@ -71,7 +71,7 @@ A ServiceRequest may carry an `ehealth-servicerequest-patientAnswerSignificance`
 [PatientAnswerSignificance](StructureDefinition-ehealth-patient-answersignificance.html) resource with
 individualised triage indicators for the patient. The `$create-patient-answersignificance` operation sets the
 reference. It can subsequently be removed, or set to an existing PatientAnswerSignificance for the same
-questionnaire version, CarePlan and EpisodeOfCare, via standard ServiceRequest update.
+questionnaire, CarePlan and EpisodeOfCare, via standard ServiceRequest update.
 
 The `ehealth-individualisation-locked` extension is set by `PlanDefinition/$apply`. It is `true` if the
 ActivityDefinition or the Questionnaire is locked. When it is `true`, the ServiceRequest cannot refer to a

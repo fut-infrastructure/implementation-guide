@@ -2,6 +2,10 @@ This is the log of changes made to the eHealth Implementation Guide.
 
 ## 12.0.0 (2027-01-20)
 ### Custom operations
+#### Instance operations
+- Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
+### Capability statements
+- Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
 ### Code systems
 - Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
 ### ValueSets
