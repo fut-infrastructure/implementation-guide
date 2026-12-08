@@ -1,5 +1,32 @@
 This is the log of changes made to the eHealth Implementation Guide.
 
+## Release 2027.1
+### General changes
+### Custom operations
+#### System operations
+#### Instance operations
+### Code systems
+- Added `DT018` (Åbne sår på andre kombinationer af legemsregioner) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DI739` (Sygdom i perifere kar UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DL20` (Atopisk eksem) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DT141` (Åbent sår uden angivelse af legemsregion) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `KQXD` (Behandlinger af brandsår uden angivelse af lokalisation) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DT813S` (Sutur sprunget op) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DS019` (Åbent sår på hovedet UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DS119` (Åbent sår på halsen UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DS219` (Åbent sår på thorax UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DS318C` (Åbent sår på bækkenregion UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DS619` (Åbent sår på håndled eller hånd UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DT131` (Åbent sår på ben UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DL88` (Pusdannelse i huden) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DL024M` (Abces på fod) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DL97` (Sår på ben IKA) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+### ValueSets
+### ConceptMaps
+### Resource/profile changes
+### Search parameters
+### Event messages
+
 ## 11.0.5 (2026-11-16)
 ### Code systems
 - Added danish designations to CodeSystem `http://ehealth.sundhed.dk/cs/plandefinition-recommendation`.
