@@ -22,6 +22,20 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `DL024M` (Abces på fod) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 - Added `DL97` (Sår på ben IKA) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 ### ValueSets
+- Added `DT018` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DI739` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DL20` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DT141` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `KQXD` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DT813S` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DS019` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DS119` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DS219` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DS318C` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DS619` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DT131` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DL024M` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DL97` to `http://ehealth.sundhed.dk/vs/wound-conditions`
 ### ConceptMaps
 ### Resource/profile changes
 ### Search parameters
