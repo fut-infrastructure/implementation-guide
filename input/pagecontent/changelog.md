@@ -1,5 +1,33 @@
 This is the log of changes made to the eHealth Implementation Guide.
 
+## Release 2027.1
+### General changes
+### Custom operations
+#### System operations
+#### Instance operations
+### Code systems
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+### ValueSets
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
+### ConceptMaps
+### Resource/profile changes
+### Search parameters
+### Event messages
+
+## 11.0.7 (2026-12-02)
+### ValueSets
+- Added `DAUC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `ECON` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `FRND` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `FTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `GUARD` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `MTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `NOK` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `SONC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+
+## 11.0.6 (2026-11-27)
+### Resource/profile changes
+- Documented in the [ehealth-relatedperson](StructureDefinition-ehealth-relatedperson.html) introduction how a RelatedPerson carrying the reserved relationship codes `POWATT` or `PARAUTH` comes into existence, and clarified in both that introduction and the [ehealth-consent](StructureDefinition-ehealth-consent.html) introduction that the consent categories `PORPI` and `RPCTEOC` concern a related person assigned as performer of activities and are unrelated to those relationship codes.
 ## 12.0.0 (2027-01-20)
 ### Custom operations
 #### Instance operations
