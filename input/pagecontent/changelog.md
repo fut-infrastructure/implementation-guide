@@ -1,20 +1,43 @@
 This is the log of changes made to the eHealth Implementation Guide.
 
-## 12.0.0 (2027-01-20)
+## Release 2027.1
+### General changes
 ### Custom operations
+#### System operations
+#### Type operations
+- Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
+#### Instance operations
 - Updated `Questionnaire/$create-clone`: a copy (`clone-operation` `copy`) of a locked Questionnaire (`ehealth-questionnaire-locked` true), in any status, requires modifier-role `owner` or `co-author`. Copies, minor versions and major versions are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is carried over. See the [OperationDefinition](OperationDefinition-Questionnaire-i-create-clone.html).
 - Updated `PlanDefinition/$create-clone` and `ActivityDefinition/$create-clone`: a copy (`clone-operation` `copy`) with a locked Questionnaire (`ehealth-questionnaire-locked` true) in `deep-clone-references`, in any status, requires modifier-role `owner` or `co-author` on that Questionnaire; otherwise nothing is created. See the [OperationDefinition](OperationDefinition-ActivityDefinitionPlanDefinition-i-create-clone.html).
-- Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
 ### Code systems
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 - Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
 - Added CodeSystem `http://ehealth.sundhed.dk/cs/quality-assurance` (Quality Assurance) with codes `mdr-5-5-compliant` (Compliant with MDR Article 5(5)) and `qa-completed` (Quality assurance completed).
 ### ValueSets
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
 - Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
 - Added ValueSet `http://ehealth.sundhed.dk/vs/quality-assurance` with all codes from `http://ehealth.sundhed.dk/cs/quality-assurance`.
 ### ConceptMaps
 ### Resource/profile changes
 - Added extension `ehealth-questionnaire-locked` (boolean, 0..1) to `ehealth-questionnaire`, restricting copying of the Questionnaire to modifier-role `owner` and `co-author`; an absent value means not locked. Inherited by `ehealth-questionnaire-advanced`.
 - Added extension `ehealth-questionnaire-qualityAssurance` (0..*) to `ehealth-questionnaire`, holding a quality marking (`code`, required binding to `http://ehealth.sundhed.dk/vs/quality-assurance`) and the `practitioner` and `organization` who added it. `practitioner` and `organization` are set by the infrastructure from the security ticket; a client value is ignored. Inherited by `ehealth-questionnaire-advanced`. Both extensions can be changed by modifier-role `owner` and `co-author` in any status without a new business version.
+### Search parameters
+### Event messages
+
+## 11.0.7 (2026-12-02)
+### ValueSets
+- Added `DAUC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `ECON` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `FRND` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `FTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `GUARD` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `MTH` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `NOK` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+- Added `SONC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
+
+## 11.0.6 (2026-11-27)
+### Resource/profile changes
+- Documented in the [ehealth-relatedperson](StructureDefinition-ehealth-relatedperson.html) introduction how a RelatedPerson carrying the reserved relationship codes `POWATT` or `PARAUTH` comes into existence, and clarified in both that introduction and the [ehealth-consent](StructureDefinition-ehealth-consent.html) introduction that the consent categories `PORPI` and `RPCTEOC` concern a related person assigned as performer of activities and are unrelated to those relationship codes.
 
 ## 11.0.5 (2026-11-16)
 ### Code systems
