@@ -28,6 +28,14 @@ This is the log of changes made to the eHealth Implementation Guide.
 ## 11.0.6 (2026-11-27)
 ### Resource/profile changes
 - Documented in the [ehealth-relatedperson](StructureDefinition-ehealth-relatedperson.html) introduction how a RelatedPerson carrying the reserved relationship codes `POWATT` or `PARAUTH` comes into existence, and clarified in both that introduction and the [ehealth-consent](StructureDefinition-ehealth-consent.html) introduction that the consent categories `PORPI` and `RPCTEOC` concern a related person assigned as performer of activities and are unrelated to those relationship codes.
+## 12.0.0 (2027-01-20)
+### Custom operations
+### Code systems
+- Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
+### ValueSets
+- Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
+### ConceptMaps
+### Resource/profile changes
 
 ## 11.0.5 (2026-11-16)
 ### Code systems
@@ -42,11 +50,15 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added the `date` search parameter (searching `RelatedPerson.period`) and the `create-managed-related-person` operation to the RelatedPerson resource in the [Patient service CapabilityStatement](CapabilityStatement-patient.html).
 
 ## 11.0.3 (2026-11-04)
+### Custom operations
+- Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
 ### Code systems
 - Added CodeSystem `http://ehealth.sundhed.dk/cs/mds-codes` regarding `International Parkinson and Movement Disorder Society (MDS)`.
 - Added `ZZ5048` (Hoehn og Yahr scale (HY)) to CodeSystem `urn-oid-1.2.208.176.2.4`.
+- Added `general` and `practitioner-specific` to http://ehealth.sundhed.dk/cs/careteam-category
 ### ValueSets
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/vs/observation-codes`.
+- Added http://hl7.dk/fhir/core/ValueSet/DkCoreProfessionGroupValueSet to http://ehealth.sundhed.dk/vs/careteam-participant-role
 ### ConceptMaps
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-reminder`.
@@ -54,6 +66,10 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-perform-sharing`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type`.
+### Resource/profile changes
+- BREAKING ehealth-careteam: identifier is now required (1..*)
+- BREAKING ehealth-careteam: category is now required (1..1)
+- BREAKING ehealth-careteam: CareTeam no longer has required reasonCode (0..*)
 
 ## 11.0.2 (2026-11-04)
 ### Search parameters
