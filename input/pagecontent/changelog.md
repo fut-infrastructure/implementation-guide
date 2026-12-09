@@ -6,36 +6,9 @@ This is the log of changes made to the eHealth Implementation Guide.
 #### System operations
 #### Instance operations
 ### Code systems
-- Added `DT018` (Åbne sår på andre kombinationer af legemsregioner) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DI739` (Sygdom i perifere kar UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DL20` (Atopisk eksem) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DT141` (Åbent sår uden angivelse af legemsregion) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `KQXD` (Behandlinger af brandsår uden angivelse af lokalisation) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DT813S` (Sutur sprunget op) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DS019` (Åbent sår på hovedet UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DS119` (Åbent sår på halsen UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DS219` (Åbent sår på thorax UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DS318C` (Åbent sår på bækkenregion UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DS619` (Åbent sår på håndled eller hånd UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DT131` (Åbent sår på ben UNS) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DL88` (Pusdannelse i huden) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DL024M` (Abces på fod) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
-- Added `DL97` (Sår på ben IKA) to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 ### ValueSets
-- Added `DT018` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DI739` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DL20` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DT141` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `KQXD` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DT813S` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DS019` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DS119` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DS219` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DS318C` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DS619` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DT131` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DL024M` to `http://ehealth.sundhed.dk/vs/wound-conditions`
-- Added `DL97` to `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions` 
 ### ConceptMaps
 ### Resource/profile changes
 ### Search parameters
