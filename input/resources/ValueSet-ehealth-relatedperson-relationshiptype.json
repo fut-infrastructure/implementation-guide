@@ -13,18 +13,26 @@
     "timestamp": "2026-03-25T00:00:00+00:00",
     "contains": [
       { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "FAMMEMB",  "display": "family member" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "CHILD",    "display": "child" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "DAUC",  "display": "daughter" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "SONC",  "display": "son" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "GRNDCHILD",  "display": "grandchild" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "CHLDINLAW","display": "child-in-law" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "PRN",      "display": "parent" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "FTH",      "display": "father" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "MTH",      "display": "mother" },
       { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "SIB",      "display": "sibling" },
       { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "DOMPART",  "display": "domestic partner" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "ROOM",     "display": "Roommate" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "U" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "NBOR",     "display": "neighbor" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "CHLDINLAW","display": "child-in-law" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "GRNDCHILD","display": "grandchild" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "PRN",      "display": "parent" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "O",        "display": "Operator Proficiency" },
-      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "CHILD",    "display": "child" },
       { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "SPS",      "display": "spouse" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "FRND",      "display": "friend" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "NBOR",     "display": "neighbor" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "ROOM",     "display": "Roommate" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "GUARD",     "display": "guardian" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "NOK",     "display": "next of kin" },
       { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "POWATT",   "display": "power of attorney" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "ECON",   "display": "emergency contact" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "U" },
+      { "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode", "code": "O",        "display": "Operator Proficiency" },
       { "system": "http://hl7.dk/fhir/core/CodeSystem/dk-relatedperson-relationshipcodes", "code": "PARAUTH", "display": "parental authority" },
       { "system": "http://ehealth.sundhed.dk/cs/poa-privilege", "abstract": true, "display": "Vendor-specific PoA privilege codes (externally governed, not enumerated)" }
     ]
@@ -38,40 +46,64 @@
             "code": "FAMMEMB"
           },
           {
+            "code": "CHILD"
+          },
+          {
+            "code": "DAUC"
+          },
+          {
+            "code": "SONC"
+          },
+          {
+            "code": "GRNDCHILD"
+          },
+          {
+            "code": "CHLDINLAW"
+          },
+          {
+            "code": "PRN"
+          },
+          {
+            "code": "FTH"
+          },
+          {
+            "code": "MTH"
+          },
+          {
             "code": "SIB"
           },
           {
             "code": "DOMPART"
           },
           {
-            "code": "ROOM"
+            "code": "SPS"
           },
           {
-            "code": "U"
+            "code": "FRND"
           },
           {
             "code": "NBOR"
           },
           {
-            "code": "CHLDINLAW"
+            "code": "ROOM"
           },
           {
-            "code": "GRNDCHILD"
+            "code": "GUARD"
           },
           {
-            "code": "PRN"
-          },
-          {
-            "code": "O"
-          },
-          {
-            "code": "CHILD"
-          },
-          {
-            "code": "SPS"
+            "code": "NOK"
           },
           {
             "code": "POWATT"
+          },
+          {
+            "code": "ECON"
+          },
+          {
+            "code": "U"
+          },
+          {
+            "code": "O"
           }
         ]
       },
