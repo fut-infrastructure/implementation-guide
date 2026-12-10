@@ -5,12 +5,22 @@ This is the log of changes made to the eHealth Implementation Guide.
 ### Custom operations
 #### System operations
 #### Instance operations
+- Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
+### Capability statements
+- Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
 ### Code systems
+- Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
 - Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 ### ValueSets
+- Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
 - Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
 ### ConceptMaps
 ### Resource/profile changes
+- Added new `ehealth-patient-answersignificance` profile (Questionnaire based) holding individualised triage indicators for one patient (CCR0307). The profile carries only the item structure (`linkId`, `type`), the `ehealth-questionnaire-answerSignificance` extensions, a versioned `derivedFrom` to the source questionnaire, and the extensions `ehealth-patient-answersignificance-subject`, `ehealth-patient-answersignificance-carePlan` and `ehealth-patient-answersignificance-episodeOfCare`.
+- Added extension `ehealth-individualisation-locked` to `ehealth-questionnaire` (and so to `ehealth-questionnaire-advanced`), `ehealth-activitydefinition` and `ehealth-servicerequest` (CCR0307). When `true`, individualised triage indicators are not allowed. `PlanDefinition/$apply` sets it on every new ServiceRequest: `true` when the ActivityDefinition or the questionnaire is locked, otherwise `false`. The value cannot be changed afterwards. **Note for vendors:** keep the extension unchanged when updating a ServiceRequest; removing it, or adding it to a ServiceRequest created without it, is rejected with HTTP 422. An absent extension (resources created before CCR0307) means individualisation is allowed.
+- Added extension `ehealth-servicerequest-patientAnswerSignificance` to `ehealth-servicerequest`, referencing the individualised triage indicators that apply to the ServiceRequest (CCR0307).
+- Added extension `ehealth-questionnaireresponse-patientAnswerSignificance` to `ehealth-questionnaireresponse`, holding a version-specific canonical (`.../_history/{vid}`) to the individualised triage indicators that applied at submit (CCR0307). **Note for vendors:** the infrastructure sets this extension, and replaces or removes a value sent by the client.
+- (BREAKING) References in ClinicalImpression.decisionContext.value are now versioned
 ### Search parameters
 ### Event messages
 
@@ -28,23 +38,6 @@ This is the log of changes made to the eHealth Implementation Guide.
 ## 11.0.6 (2026-11-27)
 ### Resource/profile changes
 - Documented in the [ehealth-relatedperson](StructureDefinition-ehealth-relatedperson.html) introduction how a RelatedPerson carrying the reserved relationship codes `POWATT` or `PARAUTH` comes into existence, and clarified in both that introduction and the [ehealth-consent](StructureDefinition-ehealth-consent.html) introduction that the consent categories `PORPI` and `RPCTEOC` concern a related person assigned as performer of activities and are unrelated to those relationship codes.
-## 12.0.0 (2027-01-20)
-### Custom operations
-#### Instance operations
-- Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
-### Capability statements
-- Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
-### Code systems
-- Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
-### ValueSets
-- Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
-### ConceptMaps
-### Resource/profile changes
-- Added new `ehealth-patient-answersignificance` profile (Questionnaire based) holding individualised triage indicators for one patient (CCR0307). The profile carries only the item structure (`linkId`, `type`), the `ehealth-questionnaire-answerSignificance` extensions, a versioned `derivedFrom` to the source questionnaire, and the extensions `ehealth-patient-answersignificance-subject`, `ehealth-patient-answersignificance-carePlan` and `ehealth-patient-answersignificance-episodeOfCare`.
-- Added extension `ehealth-individualisation-locked` to `ehealth-questionnaire` (and so to `ehealth-questionnaire-advanced`), `ehealth-activitydefinition` and `ehealth-servicerequest` (CCR0307). When `true`, individualised triage indicators are not allowed. `PlanDefinition/$apply` sets it on every new ServiceRequest: `true` when the ActivityDefinition or the questionnaire is locked, otherwise `false`. The value cannot be changed afterwards. **Note for vendors:** keep the extension unchanged when updating a ServiceRequest; removing it, or adding it to a ServiceRequest created without it, is rejected with HTTP 422. An absent extension (resources created before CCR0307) means individualisation is allowed.
-- Added extension `ehealth-servicerequest-patientAnswerSignificance` to `ehealth-servicerequest`, referencing the individualised triage indicators that apply to the ServiceRequest (CCR0307).
-- Added extension `ehealth-questionnaireresponse-patientAnswerSignificance` to `ehealth-questionnaireresponse`, holding a version-specific canonical (`.../_history/{vid}`) to the individualised triage indicators that applied at submit (CCR0307). **Note for vendors:** the infrastructure sets this extension, and replaces or removes a value sent by the client.
-- (BREAKING) References in ClinicalImpression.decisionContext.value are now versioned
 
 ## 11.0.5 (2026-11-16)
 ### Code systems
