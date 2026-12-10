@@ -65,3 +65,14 @@ The supported search parameters are listed in the [CarePlan service CapabilitySt
 * `occurrencePeriod` (date): searches `occurrencePeriod`. ServiceRequests using another variant of `occurrence[x]` are not matched.
 * `occurrencePeriodEnd` (date): searches `occurrencePeriod.end`. To search within a period, give the parameter twice with a lower and an upper bound, e.g. `occurrencePeriodEnd=ge2026-01-01&occurrencePeriodEnd=le2026-03-31`.
 * `episodeOfCare` (reference): searches the EpisodeOfCare of the ServiceRequest. Supports the chained search `episodeOfCare.team` for the CareTeam of the EpisodeOfCare.
+
+### Individualised Triage Indicators
+A ServiceRequest may carry an `ehealth-servicerequest-patientAnswerSignificance` extension referencing a
+[PatientAnswerSignificance](StructureDefinition-ehealth-patient-answersignificance.html) resource with
+individualised triage indicators for the patient. The `$create-patient-answersignificance` operation sets the
+reference. It can subsequently be removed, or set to an existing PatientAnswerSignificance for the same
+questionnaire, CarePlan and EpisodeOfCare, via standard ServiceRequest update.
+
+The `ehealth-individualisation-locked` extension is set by `PlanDefinition/$apply`. It is `true` if the
+ActivityDefinition or the Questionnaire is locked. When it is `true`, the ServiceRequest cannot refer to a
+PatientAnswerSignificance. The value cannot be changed after the ServiceRequest is created.

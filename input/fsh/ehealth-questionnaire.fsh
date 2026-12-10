@@ -14,6 +14,7 @@ Parent: Questionnaire
 * extension contains ehealth-base-environment named baseEnvironment 0..1
 * extension contains ehealth-questionnaire-locked named locked 0..1
 * extension contains ehealth-questionnaire-qualityAssurance named qualityAssurance 0..*
+* extension contains ehealth-individualisation-locked named individualisationLocked 0..1
 
 * version 1..1
 * jurisdiction from http://ehealth.sundhed.dk/vs/jurisdiction
