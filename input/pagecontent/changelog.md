@@ -3,7 +3,11 @@ This is the log of changes made to the eHealth Implementation Guide.
 ## 12.0.0 (2027-01-20)
 ### Custom operations
 - Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
+#### Type operations
+- Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
 #### Instance operations
+- Updated `Questionnaire/$create-clone`: a copy (`clone-operation` `copy`) of a locked Questionnaire (`ehealth-questionnaire-locked` true), in any status, requires modifier-role `owner` or `co-author`. Copies, minor versions and major versions are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is carried over. See the [OperationDefinition](OperationDefinition-Questionnaire-i-create-clone.html).
+- Updated `PlanDefinition/$create-clone` and `ActivityDefinition/$create-clone`: a copy (`clone-operation` `copy`) with a locked Questionnaire (`ehealth-questionnaire-locked` true) in `deep-clone-references`, in any status, requires modifier-role `owner` or `co-author` on that Questionnaire; otherwise nothing is created. See the [OperationDefinition](OperationDefinition-ActivityDefinitionPlanDefinition-i-create-clone.html).
 - Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
 ### Capability statements
 - Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
@@ -11,12 +15,16 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
 - Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 - Added `general` and `practitioner-specific` to http://ehealth.sundhed.dk/cs/careteam-category
+- Added CodeSystem `http://ehealth.sundhed.dk/cs/quality-assurance` (Quality Assurance) with codes `mdr-5-5-compliant` (Compliant with MDR Article 5(5)) and `qa-completed` (Quality assurance completed).
 ### ValueSets
 - Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
 - Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
 - Added http://hl7.dk/fhir/core/ValueSet/DkCoreProfessionGroupValueSet to http://ehealth.sundhed.dk/vs/careteam-participant-role
+- Added ValueSet `http://ehealth.sundhed.dk/vs/quality-assurance` with all codes from `http://ehealth.sundhed.dk/cs/quality-assurance`.
 ### ConceptMaps
 ### Resource/profile changes
+- Added extension `ehealth-questionnaire-locked` (boolean, 0..1) to `ehealth-questionnaire`, restricting copying of the Questionnaire to modifier-role `owner` and `co-author`; an absent value means not locked. Inherited by `ehealth-questionnaire-advanced`.
+- Added extension `ehealth-questionnaire-qualityAssurance` (0..*) to `ehealth-questionnaire`, holding a quality marking (`code`, required binding to `http://ehealth.sundhed.dk/vs/quality-assurance`) and the `practitioner` and `organization` who added it. `practitioner` and `organization` are set by the infrastructure from the security ticket; a client value is ignored. Inherited by `ehealth-questionnaire-advanced`. Both extensions can be changed by modifier-role `owner` and `co-author` in any status without a new business version.
 - Added new `ehealth-patient-answersignificance` profile (Questionnaire based) holding individualised triage indicators for one patient (CCR0307). The profile carries only the item structure (`linkId`, `type`), the `ehealth-questionnaire-answerSignificance` extensions, a versioned `derivedFrom` to the source questionnaire, and the extensions `ehealth-patient-answersignificance-subject`, `ehealth-patient-answersignificance-carePlan` and `ehealth-patient-answersignificance-episodeOfCare`.
 - Added extension `ehealth-individualisation-locked` to `ehealth-questionnaire` (and so to `ehealth-questionnaire-advanced`), `ehealth-activitydefinition` and `ehealth-servicerequest` (CCR0307). When `true`, individualised triage indicators are not allowed. `PlanDefinition/$apply` sets it on every new ServiceRequest: `true` when the ActivityDefinition or the questionnaire is locked, otherwise `false`. The value cannot be changed afterwards. **Note for vendors:** keep the extension unchanged when updating a ServiceRequest; removing it, or adding it to a ServiceRequest created without it, is rejected with HTTP 422. An absent extension (resources created before CCR0307) means individualisation is allowed.
 - Added extension `ehealth-servicerequest-patientAnswerSignificance` to `ehealth-servicerequest`, referencing the individualised triage indicators that apply to the ServiceRequest (CCR0307).
