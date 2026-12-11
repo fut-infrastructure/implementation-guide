@@ -1,9 +1,8 @@
 This is the log of changes made to the eHealth Implementation Guide.
 
-## Release 2027.1
-### General changes
+## 12.0.0 (2027-01-20)
 ### Custom operations
-#### System operations
+- Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
 #### Type operations
 - Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
 #### Instance operations
@@ -13,12 +12,14 @@ This is the log of changes made to the eHealth Implementation Guide.
 ### Capability statements
 - Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
 ### Code systems
-- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
 - Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `general` and `practitioner-specific` to http://ehealth.sundhed.dk/cs/careteam-category
 - Added CodeSystem `http://ehealth.sundhed.dk/cs/quality-assurance` (Quality Assurance) with codes `mdr-5-5-compliant` (Compliant with MDR Article 5(5)) and `qa-completed` (Quality assurance completed).
 ### ValueSets
-- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
 - Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added http://hl7.dk/fhir/core/ValueSet/DkCoreProfessionGroupValueSet to http://ehealth.sundhed.dk/vs/careteam-participant-role
 - Added ValueSet `http://ehealth.sundhed.dk/vs/quality-assurance` with all codes from `http://ehealth.sundhed.dk/cs/quality-assurance`.
 ### ConceptMaps
 ### Resource/profile changes
@@ -29,8 +30,10 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added extension `ehealth-servicerequest-patientAnswerSignificance` to `ehealth-servicerequest`, referencing the individualised triage indicators that apply to the ServiceRequest (CCR0307).
 - Added extension `ehealth-questionnaireresponse-patientAnswerSignificance` to `ehealth-questionnaireresponse`, holding a version-specific canonical (`.../_history/{vid}`) to the individualised triage indicators that applied at submit (CCR0307). **Note for vendors:** the infrastructure sets this extension, and replaces or removes a value sent by the client.
 - (BREAKING) References in ClinicalImpression.decisionContext.value are now versioned
-### Search parameters
-### Event messages
+- Cardinality of `ehealth-material-communication.payload` increased from 1..1 to 1..2. This is to allow both a versioned (`DocumentReference/x/_history/n`) and an unversioned (`DocumentReference/x`) reference to the same DocumentReference (CCR0338). **Note:** do not assume a single payload element.
+- BREAKING ehealth-careteam: identifier is now required (1..*)
+- BREAKING ehealth-careteam: category is now required (1..1)
+- BREAKING ehealth-careteam: CareTeam no longer has required reasonCode (0..*)
 
 ## 11.0.7 (2026-12-02)
 ### ValueSets
@@ -61,14 +64,11 @@ This is the log of changes made to the eHealth Implementation Guide.
 
 ## 11.0.3 (2026-11-04)
 ### Custom operations
-- Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
 ### Code systems
 - Added CodeSystem `http://ehealth.sundhed.dk/cs/mds-codes` regarding `International Parkinson and Movement Disorder Society (MDS)`.
 - Added `ZZ5048` (Hoehn og Yahr scale (HY)) to CodeSystem `urn-oid-1.2.208.176.2.4`.
-- Added `general` and `practitioner-specific` to http://ehealth.sundhed.dk/cs/careteam-category
 ### ValueSets
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/vs/observation-codes`.
-- Added http://hl7.dk/fhir/core/ValueSet/DkCoreProfessionGroupValueSet to http://ehealth.sundhed.dk/vs/careteam-participant-role
 ### ConceptMaps
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-missing-measurement`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-do-reminder`.
@@ -77,9 +77,6 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type`.
 ### Resource/profile changes
-- BREAKING ehealth-careteam: identifier is now required (1..*)
-- BREAKING ehealth-careteam: category is now required (1..1)
-- BREAKING ehealth-careteam: CareTeam no longer has required reasonCode (0..*)
 
 ## 11.0.2 (2026-11-04)
 ### Search parameters
