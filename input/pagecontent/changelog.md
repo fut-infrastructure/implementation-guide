@@ -35,6 +35,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 - BREAKING ehealth-careteam: category is now required (1..1)
 - BREAKING ehealth-careteam: CareTeam no longer has required reasonCode (0..*)
 - `ehealth-actionTrigger`: `offset` value is now restricted to `Duration` (`value[x] only Duration`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a Duration offset as the wrong Quantity type.
+- `ehealth-answer-Condition`: `operator` value is now restricted to `code` (`value[x] only code`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a code operator as the wrong string type.
 
 ## 11.0.7 (2026-12-02)
 ### ValueSets
