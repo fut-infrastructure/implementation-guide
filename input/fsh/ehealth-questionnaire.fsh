@@ -126,7 +126,7 @@ Description: "Defines the images in the questionnaire answers and questions."
     content 1..1 and
     terms 0..1
 * extension[terms].value[x] only string
-* extension[content].valueReference(Binary)
+* extension[content].value[x] only Reference(Binary)
 * extension[content].valueReference ^type.aggregation = #contained
 
 Extension: ehealth-answer-Condition

@@ -108,7 +108,8 @@ Description: "Basis for the overall clinical impression finding of the questionn
 * extension[value].value[x] 1..1
 * extension[value].value[x] only decimal or integer or string or Coding or boolean
 * extension[value] ^short = "Value from questionnaire response"
-* extension[finding].valueCodeableConcept from http://ehealth.sundhed.dk/vs/clinicalimpression-finding-codes
+* extension[finding].value[x] only CodeableConcept
+* extension[finding].value[x] from http://ehealth.sundhed.dk/vs/clinicalimpression-finding-codes
 * extension[finding] ^short = "What was found"
 * extension[linkId].value[x] only string
 * extension[linkId] ^short = "Unique id for item in questionnaire"
