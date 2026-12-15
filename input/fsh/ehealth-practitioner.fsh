@@ -24,7 +24,7 @@ Description: "The Practitioner's association with a provider identifier (Danish:
 * extension[identifier].valueIdentifier.system = "urn:oid:1.2.208.176.1.4" (exactly)
 * extension[identifier].valueIdentifier.value 1..1
 * extension[identifier]. ^short = "Provider identifier (Danish: Ydernummer)"
-* extension[period].valuePeriod 0..1
+* extension[period].value[x] only Period
 * extension[period]. ^short = "Validity period for the affiliation"
 
 Instance: Practitioner/42

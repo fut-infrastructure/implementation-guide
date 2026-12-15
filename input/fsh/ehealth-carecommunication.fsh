@@ -32,8 +32,8 @@ Parent: Communication
 * identifier[communicationId].use 0..1
 * identifier[communicationId].use from http://hl7.org/fhir/ValueSet/identifier-use (required)
 * identifier[communicationId].value 1..1 MS
-* identifier[communicationId].value ^short = "UUID v4 in URN form (urn:uuid:<uuid>)"
-* identifier[communicationId].value ^definition = "The communication identifier as a UUID v4 in URN form. The URN form (urn:uuid:<uuid>) is used so the same UUID is byte-identical to Bundle.entry.fullUrl and references in the MedCom careCommunication Bundle this profile is aligned with."
+* identifier[communicationId].value ^short = "UUID v4 in URN form (urn:uuid:{uuid})"
+* identifier[communicationId].value ^definition = "The communication identifier as a UUID v4 in URN form. The URN form (urn:uuid:{uuid}) is used so the same UUID is byte-identical to Bundle.entry.fullUrl and references in the MedCom careCommunication Bundle this profile is aligned with."
 * identifier[communicationId] ^short = "The communication identifier"
 
 * identifier[messageHeaderId].system 1..1 MS
@@ -154,7 +154,7 @@ Description: "Date and time of the payload segment."
 
 Extension: ehealth-carecommunication-payload-identifier
 Title: "Identifier Extension"
-Description: "Extension to hold an Identifier for a payload. Identifier.value shall be a UUID v4 in URN form (urn:uuid:<uuid>)."
+Description: "Extension to hold an Identifier for a payload. Identifier.value shall be a UUID v4 in URN form (urn:uuid:{uuid})."
 * value[x] only Identifier
 * valueIdentifier 1..1
 
@@ -290,7 +290,7 @@ Expression: "category.coding.code = 'regarding-referral' or priority.empty()"
 Severity: #error
 
 Invariant: uuidv4
-Description: "identifier.value SHALL be a valid UUID v4 in URN form (urn:uuid:<uuid>)"
+Description: "identifier.value SHALL be a valid UUID v4 in URN form (urn:uuid:{uuid})"
 Expression: "value.matches('^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')"
 Severity: #error
 

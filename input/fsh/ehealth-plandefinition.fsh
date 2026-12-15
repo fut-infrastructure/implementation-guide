@@ -33,8 +33,7 @@ Description: "Defines a reaction along with its trigger conditions."
 * extension[triggerBehavior].valueCode 1..1
 * extension[triggerBehavior] ^short = "Controls how multiple triggerCondition must be met"
 * extension[triggerBehavior] ^definition = "Controls how multiple triggerCondition must be met - all or one-or-more."
-* extension[offset].valueDuration 0..1
-* extension[offset].valueDuration only Duration
+* extension[offset].value[x] only Duration
 * extension[offset] ^short = "Offset applied to timing bounds"
 * extension[offset] ^definition = "Controls offset applied to timing bounds of the current action when trigger conditions are met and reaction triggered."
 * extension[action].valueCoding from http://ehealth.sundhed.dk/vs/action
