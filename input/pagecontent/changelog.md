@@ -1,5 +1,44 @@
 This is the log of changes made to the eHealth Implementation Guide.
 
+## 12.0.0 (2027-01-20)
+### Custom operations
+- Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
+- Updated `$persist-login` on Organization service: the input CareTeams must now also contain `identifier` (at least one) and `category` (one of the codes from http://ehealth.sundhed.dk/cs/careteam-category); `reasonCode` is no longer mandatory. See the [OperationDefinition](OperationDefinition--s-persist-login.html) (CCR0284)
+#### Type operations
+- Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
+#### Instance operations
+- Updated `Questionnaire/$create-clone`: a copy (`clone-operation` `copy`) of a locked Questionnaire (`ehealth-questionnaire-locked` true), in any status, requires modifier-role `owner` or `co-author`. Copies, minor versions and major versions are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is carried over. See the [OperationDefinition](OperationDefinition-Questionnaire-i-create-clone.html).
+- Updated `PlanDefinition/$create-clone` and `ActivityDefinition/$create-clone`: a copy (`clone-operation` `copy`) with a locked Questionnaire (`ehealth-questionnaire-locked` true) in `deep-clone-references`, in any status, requires modifier-role `owner` or `co-author` on that Questionnaire; otherwise nothing is created. See the [OperationDefinition](OperationDefinition-ActivityDefinitionPlanDefinition-i-create-clone.html).
+- Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
+### Capability statements
+- Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
+### Code systems
+- Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
+- Added `general` and `practitioner-specific` to http://ehealth.sundhed.dk/cs/careteam-category
+- Added CodeSystem `http://ehealth.sundhed.dk/cs/quality-assurance` (Quality Assurance) with codes `mdr-5-5-compliant` (Compliant with MDR Article 5(5)) and `qa-completed` (Quality assurance completed).
+### ValueSets
+- Added `DR32` (Urininkontinens uden nærmere specificering) to `http://ehealth.sundhed.dk/vs/conditions`.
+- Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to ValueSet `http://ehealth.sundhed.dk/vs/wound-conditions`
+- Added http://hl7.dk/fhir/core/ValueSet/DkCoreProfessionGroupValueSet to http://ehealth.sundhed.dk/vs/careteam-participant-role
+- Added ValueSet `http://ehealth.sundhed.dk/vs/quality-assurance` with all codes from `http://ehealth.sundhed.dk/cs/quality-assurance`.
+### ConceptMaps
+### Resource/profile changes
+- Added extension `ehealth-questionnaire-locked` (boolean, 0..1) to `ehealth-questionnaire`, restricting copying of the Questionnaire to modifier-role `owner` and `co-author`; an absent value means not locked. Inherited by `ehealth-questionnaire-advanced`.
+- Added extension `ehealth-questionnaire-qualityAssurance` (0..*) to `ehealth-questionnaire`, holding a quality marking (`code`, required binding to `http://ehealth.sundhed.dk/vs/quality-assurance`) and the `practitioner` and `organization` who added it. `practitioner` and `organization` are set by the infrastructure from the security ticket; a client value is ignored. Inherited by `ehealth-questionnaire-advanced`. Both extensions can be changed by modifier-role `owner` and `co-author` in any status without a new business version.
+- Added new `ehealth-patient-answersignificance` profile (Questionnaire based) holding individualised triage indicators for one patient (CCR0307). The profile carries only the item structure (`linkId`, `type`), the `ehealth-questionnaire-answerSignificance` extensions, a versioned `derivedFrom` to the source questionnaire, and the extensions `ehealth-patient-answersignificance-subject`, `ehealth-patient-answersignificance-carePlan` and `ehealth-patient-answersignificance-episodeOfCare`.
+- Added extension `ehealth-individualisation-locked` to `ehealth-questionnaire` (and so to `ehealth-questionnaire-advanced`), `ehealth-activitydefinition` and `ehealth-servicerequest` (CCR0307). When `true`, individualised triage indicators are not allowed. `PlanDefinition/$apply` sets it on every new ServiceRequest: `true` when the ActivityDefinition or the questionnaire is locked, otherwise `false`. The value cannot be changed afterwards. **Note for vendors:** keep the extension unchanged when updating a ServiceRequest; removing it, or adding it to a ServiceRequest created without it, is rejected with HTTP 422. An absent extension (resources created before CCR0307) means individualisation is allowed.
+- Added extension `ehealth-servicerequest-patientAnswerSignificance` to `ehealth-servicerequest`, referencing the individualised triage indicators that apply to the ServiceRequest (CCR0307).
+- Added extension `ehealth-questionnaireresponse-patientAnswerSignificance` to `ehealth-questionnaireresponse`, holding a version-specific canonical (`.../_history/{vid}`) to the individualised triage indicators that applied at submit (CCR0307). **Note for vendors:** the infrastructure sets this extension, and replaces or removes a value sent by the client.
+- (BREAKING) References in ClinicalImpression.decisionContext.value are now versioned
+- Cardinality of `ehealth-material-communication.payload` increased from 1..1 to 1..2. This is to allow both a versioned (`DocumentReference/x/_history/n`) and an unversioned (`DocumentReference/x`) reference to the same DocumentReference (CCR0338). **Note:** do not assume a single payload element.
+- BREAKING ehealth-careteam: identifier is now required (1..*)
+- BREAKING ehealth-careteam: category is now required (1..1)
+- BREAKING ehealth-careteam: CareTeam no longer has required reasonCode (0..*)
+- `ehealth-actionTrigger`: `offset` value is now restricted to `Duration` (`value[x] only Duration`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a Duration offset as the wrong Quantity type.
+- `ehealth-answer-Condition`: `operator` value is now restricted to `code` (`value[x] only code`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a code operator as the wrong string type.
+- `ehealth-provider-affiliation` `period`, `ehealth-questionnaire-image` `content` and `ehealth-questionnaireresponse-finding-basis` `finding`: value restricted to `Period`, `Reference(Binary)` and `CodeableConcept` (`value[x] only ...`) instead of a type slice. Before, other value types were formally allowed.
+
 ## 11.0.7 (2026-12-02)
 ### ValueSets
 - Added `DAUC` to `http://ehealth.sundhed.dk/vs/relatedperson-relationshiptype`
@@ -28,6 +67,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added the `date` search parameter (searching `RelatedPerson.period`) and the `create-managed-related-person` operation to the RelatedPerson resource in the [Patient service CapabilityStatement](CapabilityStatement-patient.html).
 
 ## 11.0.3 (2026-11-04)
+### Custom operations
 ### Code systems
 - Added CodeSystem `http://ehealth.sundhed.dk/cs/mds-codes` regarding `International Parkinson and Movement Disorder Society (MDS)`.
 - Added `ZZ5048` (Hoehn og Yahr scale (HY)) to CodeSystem `urn-oid-1.2.208.176.2.4`.
@@ -40,6 +80,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/activitydefinition-code-to-perform-sharing`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-ucum`.
 - Added `ZZ5048` and MDS codes to `http://ehealth.sundhed.dk/ConceptMap/conceptmap-obs-code-to-value-type`.
+### Resource/profile changes
 
 ## 11.0.2 (2026-11-04)
 ### Search parameters

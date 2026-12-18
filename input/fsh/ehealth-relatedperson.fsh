@@ -9,6 +9,7 @@ Parent: RelatedPerson
 * identifier ^slicing.rules = #open
 * identifier contains ehealth-dk-crn-identifier 0..1
 * identifier[ehealth-dk-crn-identifier] only dk-core-cpr-identifier
+* identifier[ehealth-dk-crn-identifier] ^comment = "Only permitted on managed RelatedPerson resources (meta.security = managed). Creating an ordinary RelatedPerson with a CPR identifier, or adding one on update, is rejected; use the $create-managed-related-person operation instead."
 
 * patient only Reference(ehealth-patient)
 * patient ^type.aggregation = #referenced

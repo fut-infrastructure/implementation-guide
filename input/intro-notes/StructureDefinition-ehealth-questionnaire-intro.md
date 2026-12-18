@@ -35,6 +35,9 @@ Answer significance is a colour. Currently the possible values are red, yellow, 
     * `answerCondition.value[x]` is the value to compare with an answer and contains various type depending on the need.
     * `answerCondition.operator` determines the relationship between the `answerCondition.value[x]` and a given answer. When a single `answerSignificance.answerCondition` is given, it represents a precise match or possibly open ended interval. Two `answerSignificance.answerCondition` can specify an interval. To check that a written answer exists, use `answerCondition.operator = exists` and `answerCondition.valueBoolean = true`.
     
+### Individualisation lock
+The `ehealth-individualisation-locked` extension set to `true` forbids individualised triage indicators ([PatientAnswerSignificance](StructureDefinition-ehealth-patient-answersignificance.html)) for this questionnaire. When absent or `false`, clinicians can individualise the answer significance for a patient, unless the ActivityDefinition is locked. The value can only be changed while the questionnaire is in draft.
+
 ### Item control
 The `item.questionnaire-itemControl` element enables indication of what sort of user interface control type, for instance radio buttons, to use when displaying an item.
 
@@ -101,3 +104,9 @@ When using `useContext.code` from [http://ehealth.sundhed.dk/vs/ehealth-usage-co
 
 ### ApprovalDate
 The date when the Questionnaire's `status` is set to `active`, whether it is initially created as active or changed to active, will be recorded in the `approvalDate` field.
+
+### Quality assurance and copy restriction
+Owners and co-authors of a Questionnaire (modifier-role `owner` or `co-author`) can record that the Questionnaire has passed their quality assurance and restrict who may copy it. Both can be set, changed and removed by an ordinary update in any status (`draft`, `active` and `retired`), without a new business version (`version` is unchanged; only a new technical version is created).
+
+- **`locked`** (`ehealth-questionnaire-locked`) – when `true`, a copy with `$create-clone` (`clone-operation` `copy`) requires modifier-role `owner` or `co-author`, in any status. An absent value means not locked. The value is carried over to new versions and copies.
+- **`qualityAssurance`** (`ehealth-questionnaire-qualityAssurance`) – a quality marking from [http://ehealth.sundhed.dk/vs/quality-assurance](ValueSet-ehealth-quality-assurance.html), and who added it. A client sends only `code`; `practitioner` and `organization` are set by the infrastructure from the security ticket when a marking is added or its code changes, and a client value is ignored. A Questionnaire can hold each code only once. Quality markings belong to one version: they are not carried over to new versions or copies created by `$create-clone`, and are removed from Questionnaires created by PlanDefinition `$import`.

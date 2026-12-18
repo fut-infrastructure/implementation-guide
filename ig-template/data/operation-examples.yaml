@@ -81,6 +81,9 @@
   path: POST_EpisodeOfCare_update-care-teams.html
 
 - profile: system
+  path: POST_ServiceRequest_create-patient-answersignificance.html
+
+- profile: system
   path: POST_EpisodeOfCare_is-context-allowed.html
 
 - profile: system
@@ -219,6 +222,9 @@
 
 - profile: system
   path: POST_Organization_get-general-practitioner-info.html
+
+- profile: system
+  path: POST_CareTeam_find-or-create-practitioner-specific-careteam.html
 
 # bulk export
 - profile: system

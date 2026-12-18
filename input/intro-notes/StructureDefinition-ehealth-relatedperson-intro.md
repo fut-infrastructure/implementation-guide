@@ -6,6 +6,8 @@ A RelatedPerson is either ordinary or managed. A managed RelatedPerson carries t
 
 Only the infrastructure can add or remove the `managed` label. It cannot be set on an ordinary, client-created RelatedPerson.
 
+An ordinary (non-managed) RelatedPerson cannot carry a CPR number (`identifier` with `system = urn:oid:1.2.208.176.1.2`): creating one with a CPR number, or adding a CPR number on update, is rejected. To register a RelatedPerson with a CPR number, create a managed RelatedPerson using the [`$create-managed-related-person`](OperationDefinition-ehealth-relatedperson-create-managed.html) operation.
+
 ### Master data fields
 For a managed RelatedPerson the following fields are maintained by the infrastructure and are locked against client edits:
 
