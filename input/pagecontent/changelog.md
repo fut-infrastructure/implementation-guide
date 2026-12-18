@@ -3,6 +3,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 ## 12.0.0 (2027-01-20)
 ### Custom operations
 - Added new custom operation $find-or-create-practitioner-specific-careteam on Organization service. Custom operation is used to find or create the Practitioner-specific CareTeam for a Practitioner and authorisation (CCR0284)
+- Updated `$persist-login` on Organization service: the input CareTeams must now also contain `identifier` (at least one) and `category` (one of the codes from http://ehealth.sundhed.dk/cs/careteam-category); `reasonCode` is no longer mandatory. See the [OperationDefinition](OperationDefinition--s-persist-login.html) (CCR0284)
 #### Type operations
 - Updated `PlanDefinition/$import`: Questionnaires are created without quality markings (`ehealth-questionnaire-qualityAssurance`); the lock is kept. `PlanDefinition/$export` includes both as stored.
 #### Instance operations
