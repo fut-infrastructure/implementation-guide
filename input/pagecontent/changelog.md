@@ -12,6 +12,7 @@ This is the log of changes made to the eHealth Implementation Guide.
 - Added `ServiceRequest/$create-patient-answersignificance` on the CarePlan service, which creates the `ehealth-patient-answersignificance` for a ServiceRequest (CCR0307). See the [OperationDefinition](OperationDefinition-ServiceRequest-i-create-patient-answersignificance.html) and the [operation example](POST_ServiceRequest_create-patient-answersignificance.html).
 ### Capability statements
 - Added the `ehealth-patient-answersignificance` Questionnaire resource and the `ServiceRequest/$create-patient-answersignificance` operation to the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html).
+- Added `organization` to EpisodeOfCare in the [CarePlan service CapabilityStatement](CapabilityStatement-careplan.html) (CCR0362).
 ### Code systems
 - Added `DR32` (Urininkontinens uden nærmere specificering) to CodeSystem `urn-oid-1.2.208.176.2.4` (SKS).
 - Added `DT018`, `DI739`, `DL20`, `DT141`, `KQXD`, `DT813S`, `DS019`, `DS119`, `DS219`, `DS318C`, `DS619`, `DT131`, `DL88`, `DL024M` and `DL97` to CodeSystem `urn-oid-1.2.208.176.2.4.json`
@@ -38,6 +39,9 @@ This is the log of changes made to the eHealth Implementation Guide.
 - `ehealth-actionTrigger`: `offset` value is now restricted to `Duration` (`value[x] only Duration`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a Duration offset as the wrong Quantity type.
 - `ehealth-answer-Condition`: `operator` value is now restricted to `code` (`value[x] only code`) instead of a type slice. Before, other value types were formally allowed. The type slice let validation reject a code operator as the wrong string type.
 - `ehealth-provider-affiliation` `period`, `ehealth-questionnaire-image` `content` and `ehealth-questionnaireresponse-finding-basis` `finding`: value restricted to `Period`, `Reference(Binary)` and `CodeableConcept` (`value[x] only ...`) instead of a type slice. Before, other value types were formally allowed.
+### Search parameters
+- `organization` on EpisodeOfCare in the CarePlan service works again: it now searches the organisation of the `ehealth-managing-organization` extension. An EpisodeOfCare is found if any of its data controllers is the given organization, in any period (CCR0362).
+- The chained search `episodeOfCare.organization` on CarePlan, ServiceRequest, the `ehealth-materialcommunication` Communication and the `ehealth-patient-answersignificance` Questionnaire has the same meaning (CCR0362).
 
 ## 11.0.7 (2026-12-02)
 ### ValueSets

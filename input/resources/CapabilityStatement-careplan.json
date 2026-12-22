@@ -571,6 +571,10 @@
         "type": "token",
         "documentation": "Business Identifier(s) relevant for this EpisodeOfCare"
       }, {
+        "name": "organization",
+        "type": "reference",
+        "documentation": "An organization that is or was data controller of this EpisodeOfCare (ehealth-managing-organization), in any period"
+      }, {
         "name": "participant-actor",
         "type": "reference",
         "documentation": "The reference to the actor"
