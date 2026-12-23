@@ -574,6 +574,8 @@
 
 - `REPORTING_MUTUALLY_EXCLUSIVE_INPUT_PARAMETER`: Parameters "%s" and "%s" are mutually exclusive for report "%s".
 
+- `REPORTING_MULTIPLE_DATA_CONTROLLERS_ON_EPISODE_OF_CARE`: Report "%s" requires exactly one data controller per EpisodeOfCare. EpisodeOfCare with more than one data controller: %s
+
 #### ehealth-security
 
 - `SECURITY_TOKEN_CONTEXT_NOT_ALLOWED`: Security token context not allowed: %s
